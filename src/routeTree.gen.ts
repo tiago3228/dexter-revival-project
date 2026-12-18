@@ -11,9 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CasosCurtosRouteImport } from './routes/casos-curtos'
+import { Route as ContaRouteImport } from './routes/conta'
 import { Route as LinhaDoTempoRouteImport } from './routes/linha-do-tempo'
 import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as PainscreekEvidenceRouteImport } from './routes/painscreek-evidence'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicCaseFilesRouteImport } from './routes/api/public/case-files'
+import { Route as ApiPublicQuickCaseProgressRouteImport } from './routes/api/public/quick-case-progress'
+import { Route as ApiPublicQuickCasesRouteImport } from './routes/api/public/quick-cases'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const CasosCurtosRoute = CasosCurtosRouteImport.update({
   id: '/casos-curtos',
   path: '/casos-curtos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LinhaDoTempoRoute = LinhaDoTempoRouteImport.update({
@@ -40,59 +51,127 @@ const PainscreekEvidenceRoute = PainscreekEvidenceRouteImport.update({
   path: '/painscreek-evidence',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCaseFilesRoute = ApiPublicCaseFilesRouteImport.update({
+  id: '/api/public/case-files',
+  path: '/api/public/case-files',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicQuickCaseProgressRoute =
+  ApiPublicQuickCaseProgressRouteImport.update({
+    id: '/api/public/quick-case-progress',
+    path: '/api/public/quick-case-progress',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicQuickCasesRoute = ApiPublicQuickCasesRouteImport.update({
+  id: '/api/public/quick-cases',
+  path: '/api/public/quick-cases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/casos-curtos': typeof CasosCurtosRoute
+  '/conta': typeof ContaRoute
   '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/mapas': typeof MapasRoute
   '/painscreek-evidence': typeof PainscreekEvidenceRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/case-files': typeof ApiPublicCaseFilesRoute
+  '/api/public/quick-case-progress': typeof ApiPublicQuickCaseProgressRoute
+  '/api/public/quick-cases': typeof ApiPublicQuickCasesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/casos-curtos': typeof CasosCurtosRoute
+  '/conta': typeof ContaRoute
   '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/mapas': typeof MapasRoute
   '/painscreek-evidence': typeof PainscreekEvidenceRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/case-files': typeof ApiPublicCaseFilesRoute
+  '/api/public/quick-case-progress': typeof ApiPublicQuickCaseProgressRoute
+  '/api/public/quick-cases': typeof ApiPublicQuickCasesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/casos-curtos': typeof CasosCurtosRoute
+  '/conta': typeof ContaRoute
   '/linha-do-tempo': typeof LinhaDoTempoRoute
   '/mapas': typeof MapasRoute
   '/painscreek-evidence': typeof PainscreekEvidenceRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/case-files': typeof ApiPublicCaseFilesRoute
+  '/api/public/quick-case-progress': typeof ApiPublicQuickCaseProgressRoute
+  '/api/public/quick-cases': typeof ApiPublicQuickCasesRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/casos-curtos'
+    | '/conta'
     | '/linha-do-tempo'
     | '/mapas'
     | '/painscreek-evidence'
+    | '/api/public/account'
+    | '/api/public/case-files'
+    | '/api/public/quick-case-progress'
+    | '/api/public/quick-cases'
+    | '/api/public/version'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/casos-curtos'
+    | '/conta'
     | '/linha-do-tempo'
     | '/mapas'
     | '/painscreek-evidence'
+    | '/api/public/account'
+    | '/api/public/case-files'
+    | '/api/public/quick-case-progress'
+    | '/api/public/quick-cases'
+    | '/api/public/version'
   id:
     | '__root__'
     | '/'
     | '/casos-curtos'
+    | '/conta'
     | '/linha-do-tempo'
     | '/mapas'
     | '/painscreek-evidence'
+    | '/api/public/account'
+    | '/api/public/case-files'
+    | '/api/public/quick-case-progress'
+    | '/api/public/quick-cases'
+    | '/api/public/version'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CasosCurtosRoute: typeof CasosCurtosRoute
+  ContaRoute: typeof ContaRoute
   LinhaDoTempoRoute: typeof LinhaDoTempoRoute
   MapasRoute: typeof MapasRoute
   PainscreekEvidenceRoute: typeof PainscreekEvidenceRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicCaseFilesRoute: typeof ApiPublicCaseFilesRoute
+  ApiPublicQuickCaseProgressRoute: typeof ApiPublicQuickCaseProgressRoute
+  ApiPublicQuickCasesRoute: typeof ApiPublicQuickCasesRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -109,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/casos-curtos'
       fullPath: '/casos-curtos'
       preLoaderRoute: typeof CasosCurtosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/linha-do-tempo': {
@@ -132,15 +218,56 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PainscreekEvidenceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/case-files': {
+      id: '/api/public/case-files'
+      path: '/api/public/case-files'
+      fullPath: '/api/public/case-files'
+      preLoaderRoute: typeof ApiPublicCaseFilesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/quick-case-progress': {
+      id: '/api/public/quick-case-progress'
+      path: '/api/public/quick-case-progress'
+      fullPath: '/api/public/quick-case-progress'
+      preLoaderRoute: typeof ApiPublicQuickCaseProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/quick-cases': {
+      id: '/api/public/quick-cases'
+      path: '/api/public/quick-cases'
+      fullPath: '/api/public/quick-cases'
+      preLoaderRoute: typeof ApiPublicQuickCasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CasosCurtosRoute: CasosCurtosRoute,
+  ContaRoute: ContaRoute,
   LinhaDoTempoRoute: LinhaDoTempoRoute,
   MapasRoute: MapasRoute,
   PainscreekEvidenceRoute: PainscreekEvidenceRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicCaseFilesRoute: ApiPublicCaseFilesRoute,
+  ApiPublicQuickCaseProgressRoute: ApiPublicQuickCaseProgressRoute,
+  ApiPublicQuickCasesRoute: ApiPublicQuickCasesRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

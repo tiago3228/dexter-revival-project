@@ -21,6 +21,19 @@
 - [x] Mesa de dedução com quatro desafios opcionais, comparação de fontes e hipóteses pessoais salvas; respostas digitadas opcionais mantendo os discos, diálogos, áudios e progresso anterior.
 - [x] Validado o fluxo de coleta, conexão, dedução, resposta digitada e retomada; testes dos nove enigmas passaram isoladamente e layout móvel sem transbordamento.
 
+## Concluído (18/12/2026)
+- [x] Aplicativo para celular (pasta `expo/`) com os desafios rápidos de Painscreek jogáveis, visual noir e lâminas de progresso
+- [x] Conta do investigador (Google no site e no celular; Lovable no site) e progresso compartilhado entre site e aplicativo
+- [x] Exclusão de conta e tela de privacidade no aplicativo
+
+## Pendente — aplicativo para celular
+- [ ] Levar os capítulos completos para dentro do aplicativo, um por vez (hoje abrem no site), preservando diálogos e áudios
+- [ ] Tocar no aplicativo os áudios dos desafios que têm gravação
+- [ ] Tabelas lógicas (2 desafios) no aplicativo
+- [ ] Entrar com Apple: depende de o usuário ativar com as credenciais Apple dele (exigido pela App Store ao lado do Google)
+- [ ] Ícone próprio do aplicativo e ficha das lojas, quando o usuário pedir a publicação
+- [ ] Testar a entrada com Google em um celular de verdade
+
 ## Pendente
 - [ ] Conferir visualmente as páginas 51–60 e comparar com o inventário das páginas 1–50
 - [ ] Integrar as entradas confirmadas à interface investigativa sem converter relatos em fatos comprovados

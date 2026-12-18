@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FolderOpen, Search, ZoomIn } from "lucide-react";
 import {
@@ -2432,6 +2433,12 @@ function MainMenu({
             Abrir arquivo →
           </span>
         </button>
+        <Link
+          to="/conta"
+          className="mt-3 inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-wider text-muted-foreground underline underline-offset-4 transition hover:text-primary"
+        >
+          Conta do investigador · continuar no celular →
+        </Link>
         <section
           className="mt-8 max-w-xl border border-border bg-card/40 p-4 sm:p-5"
           aria-label="Controles de áudio"
