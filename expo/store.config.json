@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Dexter The Game: Investigação",
+        "subtitle": "Arquivo de Painscreek e desafi",
+        "description": "Entre no arquivo de Painscreek e investigue como um verdadeiro analista forense.\n\nCada desafio exige atenção aos detalhes. Examine as lâminas arquivadas, confronte as evidências e descubra se o registro sustenta a sua resposta.\n\nO que você encontra no app:\n\n• O Arquivo de Painscreek, com a caixa completa de lâminas arquivadas.\n• Desafios para testar o seu raciocínio de investigador.\n• Capítulos completos que abrem no site do jogo, com todos os diálogos e áudios.\n• Conta do investigador com login pelo Google, para guardar o seu progresso.\n• Controle de privacidade, com a opção de excluir a conta quando quiser.\n\nUma experiência sombria, com visual de arquivo policial e clima de suspense do começo ao fim.\n\nAbra o arquivo e comece a investigar.",
+        "keywords": [
+          "mistério",
+          "crime",
+          "detetive",
+          "suspense",
+          "forense",
+          "lâminas",
+          "enigma",
+          "caso",
+          "provas",
+          "policial",
+          "quebra-cabeça"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Dexter The Game",
+        "shortDescription": "Investigue o arquivo de Painscreek, analise lâminas e resolva desafios de mistér",
+        "fullDescription": "Dexter The Game leva você ao arquivo de Painscreek, onde cada detalhe pode mudar o rumo de uma investigação.\n\nExplore a caixa completa de lâminas arquivadas e examine as evidências com calma. Os desafios testam o seu raciocínio: o registro precisa sustentar a sua resposta, e quem não presta atenção acaba errando.\n\nO que você encontra no app:\n\n- Arquivo de Painscreek com todas as lâminas arquivadas.\n- Desafios de investigação e mistério para jogar no seu ritmo.\n- Capítulos completos que abrem no site do jogo, com todos os diálogos e áudios.\n- Conta do investigador com login pelo Google para acompanhar o seu progresso.\n- Tela de privacidade e opção de excluir a conta definitivamente.\n\nO visual lembra um dossiê policial, com tipografia de máquina de escrever e atmosfera de suspense. Para quem gosta de crime, detetive e análise forense, é um jeito envolvente de montar as peças de um caso.\n\nBaixe o app, abra o arquivo e descubra o que as lâminas revelam."
+      }
+    }
+  }
+}
