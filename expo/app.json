@@ -30,7 +30,8 @@
       "package": "app.dexterthegame.jgds6n",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icon.png"
-      }
+      },
+      "versionCode": 2
     }
   }
 }
