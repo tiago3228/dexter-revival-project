@@ -29,7 +29,7 @@ type Evidence = {
   interaction?: "route" | "manifest" | "recorder";
   audio?: string;
 };
-const EVIDENCE: Evidence[] = [
+export const EVIDENCE: Evidence[] = [
   {
     id: "blood",
     title: "Sangue sem origem",
@@ -188,7 +188,7 @@ const EVIDENCE: Evidence[] = [
     audio: "/audio/winchester/field-message-sam.wav",
   },
 ];
-const ACTS = [
+export const ACTS = [
   {
     title: "Ecos na cena do crime",
     subtitle: "Canal de Miami · 23h40",
@@ -220,7 +220,7 @@ const ACTS = [
     desc: "A explicação racional ainda é possível — até que os últimos vestígios e um testemunho impossível se cruzam. A resposta de Dexter a Sam e Dean define qual final especial poderá alcançar.",
   },
 ] as const;
-const SUSPECTS = [
+export const SUSPECTS = [
   {
     id: "vale",
     name: "Detetive Mara Vale",
@@ -330,7 +330,7 @@ type InterviewDetails = {
 type InterviewProgress = { lines: DialogueLine[]; explored: string[] };
 type EndingChoice = "false" | "partial" | "true" | "secret" | "sam" | "dean" | "dexter";
 
-const WINCHESTER_DIALOGUES: Record<string, InterviewDetails> = {
+export const WINCHESTER_DIALOGUES: Record<string, InterviewDetails> = {
   sam: {
     id: "sam",
     name: "Sam Winchester",
@@ -708,6 +708,95 @@ const WINCHESTER_DIALOGUES: Record<string, InterviewDetails> = {
     ],
   },
 };
+
+export const WINCHESTER_ENDINGS = {
+    false: {
+      title: "Arquivo encerrado — explicação conveniente",
+      subtitle: "Final incompleto",
+      text: "A polícia prende uma pessoa ligada às fraudes do cais. O caso é encerrado como encobrimento e homicídio encenado. Dexter sabe que os horários não fecham; no relatório, os olhos amarelos viram “reflexo da iluminação”. No último registro, alguém risca o nome de Elias Voss e escreve: próximo.",
+    },
+    partial: {
+      title: "A verdade pela metade",
+      subtitle: "Final alternativo",
+      text: "Você expõe a manipulação de laudos, câmeras e arquivos, mas deixa a natureza do fenômeno sem resposta. Sam agradece a ajuda; Dean diz que, às vezes, sobreviver já é uma conclusão. Dexter guarda uma cópia do símbolo no envelope pessoal.",
+    },
+    true: {
+      title: "O Sangue dos Condenados",
+      subtitle: "Final verdadeiro",
+      text: "As evidências humanas provam que alguém preparou a cena e tentou apagar o rastro. O testemunho, o círculo interrompido e a sequência histórica apontam para algo além de um assassino comum. Sam finalmente pronuncia o nome que evitou desde o início: Azazel. Dean confirma que os olhos amarelos estão ligados à tragédia que marcou sua família. Dexter não aceita a explicação sem reservas — mas pela primeira vez, a perícia não oferece uma resposta suficiente.",
+    },
+    secret: {
+      title: "A quarta testemunha",
+      subtitle: "Final secreto · dossiê completo",
+      text: "Você encontra uma gravação escondida atrás do livro-caixa: a quarta testemunha não é uma pessoa, mas a própria cadeia de falsificações. O símbolo foi coberto antes da chegada da polícia; o relógio foi parado depois; o laudo foi alterado por ordem de alguém que não aparece em nenhum quadro de funcionários. Sam e Dean compartilham o que sabem sobre Azazel — e Dexter entrega a eles a cópia original, mantendo uma duplicata para provar que o inexplicável também deixa vestígios. A investigação termina, mas a parceria entre o Código e a caça está apenas começando.",
+    },
+    sam: {
+      title: "O pacto de Sam",
+      subtitle: "Final de confiança · rota preservada",
+      text: "Dexter aceita o plano de Sam: preservar a marca, proteger a testemunha e seguir o trajeto de serviço sem transformar a hipótese em certeza. A gravação confirma que alguém chegou ao armazém às 03h11, durante o intervalo apagado. Sam reconhece a sequência como parte de um padrão maior; Dean fica de vigia enquanto Dexter lacra a via original do manifesto. Eles não resolvem tudo naquela noite, mas a investigação continua com as provas intactas e os três trabalhando juntos.",
+      dialogue: [
+        {
+          speaker: "Dexter",
+          text: "A marca não é só uma pista. É uma escolha: preservar a prova ou apagar o que não entendemos.",
+        },
+        {
+          speaker: "Sam",
+          text: "Se deixarmos o círculo intacto e protegermos a testemunha, talvez descubramos quem preparou tudo.",
+        },
+        {
+          speaker: "Dexter",
+          text: "Eu não preciso acreditar em cada parte da sua teoria para proteger a evidência.",
+        },
+        {
+          speaker: "Sam",
+          text: "Não. Só precisa aceitar que desta vez não está investigando sozinho.",
+        },
+        { speaker: "Dexter", text: "Não se acostume." },
+      ],
+    },
+    dean: {
+      title: "Ninguém fica para trás",
+      subtitle: "Final de ação · testemunha protegida",
+      text: "Dexter segue o plano de Dean. A testemunha é retirada antes que o armazém seja isolado; o manifesto e a gravação ficam registrados em cópias, e a entrada de manutenção é selada. Sam protesta que a marca deveria permanecer intacta, mas Dean o convence: não existe investigação se ninguém sair vivo para contá-la. O fenômeno continua sem explicação, porém a rede de falsificações é exposta e a próxima vítima não desaparece naquela noite.",
+      dialogue: [
+        {
+          speaker: "Dexter",
+          text: "Você quer destruir o círculo para que ninguém volte a usá-lo.",
+        },
+        {
+          speaker: "Dean",
+          text: "Primeiro eu tiro todo mundo daqui. Depois decidimos o que fazer com o resto.",
+        },
+        { speaker: "Dexter", text: "Se apagarmos a prova, não saberemos quem armou isso." },
+        {
+          speaker: "Dean",
+          text: "Se ficarmos para protegê-la, talvez não haja ninguém para contar.",
+        },
+        {
+          speaker: "Dexter",
+          text: "Então retiramos a testemunha, isolamos o local e fotografamos cada centímetro.",
+        },
+        { speaker: "Dean", text: "Agora você está falando a minha língua." },
+      ],
+    },
+    dexter: {
+      title: "A cópia que ficou",
+      subtitle: "Final de Dexter · prova independente",
+      text: "Dexter não entrega o original a ninguém. Ele confirma a rota, identifica o lote 09 no manifesto e guarda uma cópia forense fora do circuito oficial. Sam entende a decisão, mas percebe que Dexter não confia plenamente nos irmãos nem na polícia. Dean aceita o acordo com uma condição: se outra pessoa sumir, Dexter liga antes de fechar o arquivo. O caso humano fica documentado; a pergunta sobre os olhos amarelos permanece no envelope pessoal de Dexter.",
+      dialogue: [
+        {
+          speaker: "Dexter",
+          text: "Vou guardar uma cópia independente. Uma prova não pode depender de quem promete protegê-la.",
+        },
+        { speaker: "Dean", text: "Desde que uma cópia saia comigo e com Sam." },
+        { speaker: "Dexter", text: "Uma cópia. Você decide se a mantém." },
+        { speaker: "Dean", text: "Você é um sujeito difícil de confiar." },
+        { speaker: "Dexter", text: "É o propósito do arquivo." },
+        { speaker: "Dean", text: "Se alguém sumir de novo, você liga antes de fechar o caso." },
+        { speaker: "Dexter", text: "Se o registro estiver limpo, sim." },
+      ],
+    },
+  } as const;
 
 export function WinchesterCase({
   onBack,
@@ -1143,97 +1232,8 @@ export function WinchesterCase({
     setEnding(finalChoice);
   };
 
-  const endingContent = {
-    false: {
-      title: "Arquivo encerrado — explicação conveniente",
-      subtitle: "Final incompleto",
-      text: "A polícia prende uma pessoa ligada às fraudes do cais. O caso é encerrado como encobrimento e homicídio encenado. Dexter sabe que os horários não fecham; no relatório, os olhos amarelos viram “reflexo da iluminação”. No último registro, alguém risca o nome de Elias Voss e escreve: próximo.",
-    },
-    partial: {
-      title: "A verdade pela metade",
-      subtitle: "Final alternativo",
-      text: "Você expõe a manipulação de laudos, câmeras e arquivos, mas deixa a natureza do fenômeno sem resposta. Sam agradece a ajuda; Dean diz que, às vezes, sobreviver já é uma conclusão. Dexter guarda uma cópia do símbolo no envelope pessoal.",
-    },
-    true: {
-      title: "O Sangue dos Condenados",
-      subtitle: "Final verdadeiro",
-      text: "As evidências humanas provam que alguém preparou a cena e tentou apagar o rastro. O testemunho, o círculo interrompido e a sequência histórica apontam para algo além de um assassino comum. Sam finalmente pronuncia o nome que evitou desde o início: Azazel. Dean confirma que os olhos amarelos estão ligados à tragédia que marcou sua família. Dexter não aceita a explicação sem reservas — mas pela primeira vez, a perícia não oferece uma resposta suficiente.",
-    },
-    secret: {
-      title: "A quarta testemunha",
-      subtitle: "Final secreto · dossiê completo",
-      text: "Você encontra uma gravação escondida atrás do livro-caixa: a quarta testemunha não é uma pessoa, mas a própria cadeia de falsificações. O símbolo foi coberto antes da chegada da polícia; o relógio foi parado depois; o laudo foi alterado por ordem de alguém que não aparece em nenhum quadro de funcionários. Sam e Dean compartilham o que sabem sobre Azazel — e Dexter entrega a eles a cópia original, mantendo uma duplicata para provar que o inexplicável também deixa vestígios. A investigação termina, mas a parceria entre o Código e a caça está apenas começando.",
-    },
-    sam: {
-      title: "O pacto de Sam",
-      subtitle: "Final de confiança · rota preservada",
-      text: "Dexter aceita o plano de Sam: preservar a marca, proteger a testemunha e seguir o trajeto de serviço sem transformar a hipótese em certeza. A gravação confirma que alguém chegou ao armazém às 03h11, durante o intervalo apagado. Sam reconhece a sequência como parte de um padrão maior; Dean fica de vigia enquanto Dexter lacra a via original do manifesto. Eles não resolvem tudo naquela noite, mas a investigação continua com as provas intactas e os três trabalhando juntos.",
-      dialogue: [
-        {
-          speaker: "Dexter",
-          text: "A marca não é só uma pista. É uma escolha: preservar a prova ou apagar o que não entendemos.",
-        },
-        {
-          speaker: "Sam",
-          text: "Se deixarmos o círculo intacto e protegermos a testemunha, talvez descubramos quem preparou tudo.",
-        },
-        {
-          speaker: "Dexter",
-          text: "Eu não preciso acreditar em cada parte da sua teoria para proteger a evidência.",
-        },
-        {
-          speaker: "Sam",
-          text: "Não. Só precisa aceitar que desta vez não está investigando sozinho.",
-        },
-        { speaker: "Dexter", text: "Não se acostume." },
-      ],
-    },
-    dean: {
-      title: "Ninguém fica para trás",
-      subtitle: "Final de ação · testemunha protegida",
-      text: "Dexter segue o plano de Dean. A testemunha é retirada antes que o armazém seja isolado; o manifesto e a gravação ficam registrados em cópias, e a entrada de manutenção é selada. Sam protesta que a marca deveria permanecer intacta, mas Dean o convence: não existe investigação se ninguém sair vivo para contá-la. O fenômeno continua sem explicação, porém a rede de falsificações é exposta e a próxima vítima não desaparece naquela noite.",
-      dialogue: [
-        {
-          speaker: "Dexter",
-          text: "Você quer destruir o círculo para que ninguém volte a usá-lo.",
-        },
-        {
-          speaker: "Dean",
-          text: "Primeiro eu tiro todo mundo daqui. Depois decidimos o que fazer com o resto.",
-        },
-        { speaker: "Dexter", text: "Se apagarmos a prova, não saberemos quem armou isso." },
-        {
-          speaker: "Dean",
-          text: "Se ficarmos para protegê-la, talvez não haja ninguém para contar.",
-        },
-        {
-          speaker: "Dexter",
-          text: "Então retiramos a testemunha, isolamos o local e fotografamos cada centímetro.",
-        },
-        { speaker: "Dean", text: "Agora você está falando a minha língua." },
-      ],
-    },
-    dexter: {
-      title: "A cópia que ficou",
-      subtitle: "Final de Dexter · prova independente",
-      text: "Dexter não entrega o original a ninguém. Ele confirma a rota, identifica o lote 09 no manifesto e guarda uma cópia forense fora do circuito oficial. Sam entende a decisão, mas percebe que Dexter não confia plenamente nos irmãos nem na polícia. Dean aceita o acordo com uma condição: se outra pessoa sumir, Dexter liga antes de fechar o arquivo. O caso humano fica documentado; a pergunta sobre os olhos amarelos permanece no envelope pessoal de Dexter.",
-      dialogue: [
-        {
-          speaker: "Dexter",
-          text: "Vou guardar uma cópia independente. Uma prova não pode depender de quem promete protegê-la.",
-        },
-        { speaker: "Dean", text: "Desde que uma cópia saia comigo e com Sam." },
-        { speaker: "Dexter", text: "Uma cópia. Você decide se a mantém." },
-        { speaker: "Dean", text: "Você é um sujeito difícil de confiar." },
-        { speaker: "Dexter", text: "É o propósito do arquivo." },
-        { speaker: "Dean", text: "Se alguém sumir de novo, você liga antes de fechar o caso." },
-        { speaker: "Dexter", text: "Se o registro estiver limpo, sim." },
-      ],
-    },
-  } as const;
-
   if (ending) {
-    const result = endingContent[ending];
+    const result = WINCHESTER_ENDINGS[ending];
     const score = Math.max(
       0,
       Math.min(

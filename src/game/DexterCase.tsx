@@ -40,7 +40,7 @@ const SAVE_KEY = "dexter-last-confession-save";
 const isDifficulty = (value: unknown): value is Difficulty =>
   value === "investigador" || value === "detetive" || value === "dexter";
 
-const EVIDENCE: Evidence[] = [
+export const EVIDENCE: Evidence[] = [
   {
     id: "letter",
     title: "Carta nunca enviada",
@@ -117,7 +117,7 @@ const EVIDENCE_CONNECTIONS: EvidenceConnection[] = [
   },
 ];
 
-const LOCATIONS = [
+export const LOCATIONS = [
   {
     id: "house",
     name: "Casa Whitmore",
@@ -150,7 +150,7 @@ const LOCATIONS = [
   },
 ];
 
-const SUSPECTS = [
+export const SUSPECTS = [
   {
     name: "Paul Renner",
     role: "Xerife-adjunto",

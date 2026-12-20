@@ -91,7 +91,7 @@ Detetive Johnson: O que acha que aconteceu?
 Jacob Kline: Espero que encontrem o responsável. Provavelmente foi alguém que precisava de dinheiro. É perigoso manter dinheiro vivo no cofre de casa.`,
 };
 
-const TESTIMONIES: Evidence[] = [
+export const TESTIMONIES: Evidence[] = [
   {
     id: "monica",
     title: "Depoimento — Monica Monroe",
@@ -124,7 +124,7 @@ const TESTIMONIES: Evidence[] = [
   },
 ];
 
-const DOCUMENTS: Evidence[] = [
+export const DOCUMENTS: Evidence[] = [
   {
     id: "email-client",
     title: "E-mail de Jonathan para Daniel",
@@ -193,7 +193,7 @@ const DOCUMENTS: Evidence[] = [
   },
 ];
 
-const HINTS: Record<Objective, string> = {
+export const HINTS: Record<Objective, string> = {
   1: "Comece pelo e-mail. A frase sobre lâmpadas de 200 watts é uma descrição, não uma profissão comum. Cruze-a com quem admitiu ter procurado Jonathan para um assunto delicado.",
   2: "Não aceite um álibi só porque alguém disse que outra pessoa pode confirmar. Compare a fatura do hotel, o recibo do mercado e a notícia sobre Amara.",
   3: "A mensagem apagada de Richard fala em silêncio e cinquenta mil. O rascunho de Jonathan e o SMS revelam que o encontro tinha relação com dinheiro.",

@@ -166,7 +166,7 @@ const SECRET_PASSAGE_BONUS = {
     "Hipótese C — A rota pode envolver dreno/esgoto. Estado: design não confirmado; não tratar como rota canônica.",
   ],
 };
-const CODE_LOCKS: CodeLock[] = [
+export const CODE_LOCKS: CodeLock[] = [
   {
     id: "katherine-cabinet",
     title: "Armário de Katherine",
@@ -327,7 +327,7 @@ const playInvestigationSound = (kind: InvestigationSound) => {
   window.setTimeout(() => void context.close(), 800);
 };
 
-const RIDDLES: Riddle[] = [
+export const RIDDLES: Riddle[] = [
   {
     id: "archive-identity",
     title: "A voz por trás da negativa",
@@ -419,7 +419,7 @@ const RIDDLES: Riddle[] = [
   },
 ];
 
-const CASE_DOSSIER = [
+export const CASE_DOSSIER = [
   {
     title: "Relações essenciais",
     items: [
@@ -557,7 +557,7 @@ const COMPLETE_CASE_DOSSIER = [
   },
 ];
 
-const PLACES: Place[] = [
+export const PLACES: Place[] = [
   {
     id: "archive",
     name: "Arquivo do xerife",
@@ -591,7 +591,7 @@ const PLACES: Place[] = [
   },
 ];
 
-const CLUES: Clue[] = [
+export const CLUES: Clue[] = [
   {
     id: "police-report",
     title: "Relatório policial sobre Vivian",
@@ -747,7 +747,7 @@ function getCatalogEvidenceForClue(clueId: ClueId) {
   return { evidence, sourcePage: link.sourcePage };
 }
 
-const LINKS: { id: LinkId; title: string; clues: [ClueId, ClueId]; insight: string }[] = [
+export const LINKS: { id: LinkId; title: string; clues: [ClueId, ClueId]; insight: string }[] = [
   {
     id: "scott-versions",
     title: "Suspeita e negativa",
@@ -843,7 +843,7 @@ const CLUE_HINTS: Record<ClueId, [string, string, string]> = {
   ],
 };
 
-const TIMELINE = [
+export const TIMELINE = [
   { id: "letter-1973", label: "Carta sobre fornecimento ao hospital (1973)", year: 1973 },
   { id: "funds-1993", label: "Relatório sobre fundos da Roberts Relief (1993)", year: 1993 },
   { id: "vivian-1995", label: "Morte de Vivian e investigação policial (1995)", year: 1995 },

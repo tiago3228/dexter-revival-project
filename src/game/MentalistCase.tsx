@@ -32,7 +32,7 @@ const DIFFICULTIES: { id: Difficulty; title: string; subtitle: string; details: 
   },
 ];
 
-const CLUES: Clue[] = [
+export const CLUES: Clue[] = [
   {
     id: "smile",
     title: "O sorriso na parede",
@@ -71,7 +71,7 @@ const CLUES: Clue[] = [
   },
 ];
 
-const SUSPECTS: {
+export const SUSPECTS: {
   id: SuspectId;
   name: string;
   role: string;
@@ -102,7 +102,7 @@ const SUSPECTS: {
   },
 ];
 
-const SUSPECT_DIALOGUES: Record<SuspectId, string> = {
+export const SUSPECT_DIALOGUES: Record<SuspectId, string> = {
   mcallister:
     "Eu não entrei no gabinete depois das 20h. Se o livro diz outra coisa, alguém alterou o registro. Confira quem tinha acesso antes de transformar suspeita em acusação.",
   bertram:
@@ -111,7 +111,7 @@ const SUSPECT_DIALOGUES: Record<SuspectId, string> = {
     "Influência não é presença. A vítima investigava uma rede de proteção, mas uma fotografia antiga não prova quem estava na sala naquela noite.",
 };
 
-const SUSPECT_VOICE_PATHS: Record<SuspectId, string> = {
+export const SUSPECT_VOICE_PATHS: Record<SuspectId, string> = {
   mcallister: "/audio/mentalist/interrogations/thomas-mcallister.mp3",
   bertram: "/audio/mentalist/interrogations/gale-bertram.mp3",
   stiles: "/audio/mentalist/interrogations/bret-stiles.mp3",
