@@ -17,9 +17,12 @@ import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as PainscreekEvidenceRouteImport } from './routes/painscreek-evidence'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicCaseFilesRouteImport } from './routes/api/public/case-files'
+import { Route as ApiPublicChapterProgressRouteImport } from './routes/api/public/chapter-progress'
+import { Route as ApiPublicChaptersRouteImport } from './routes/api/public/chapters'
 import { Route as ApiPublicQuickCaseProgressRouteImport } from './routes/api/public/quick-case-progress'
 import { Route as ApiPublicQuickCasesRouteImport } from './routes/api/public/quick-cases'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicChaptersIdRouteImport } from './routes/api/public/chapters.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -61,6 +64,17 @@ const ApiPublicCaseFilesRoute = ApiPublicCaseFilesRouteImport.update({
   path: '/api/public/case-files',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicChapterProgressRoute =
+  ApiPublicChapterProgressRouteImport.update({
+    id: '/api/public/chapter-progress',
+    path: '/api/public/chapter-progress',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicChaptersRoute = ApiPublicChaptersRouteImport.update({
+  id: '/api/public/chapters',
+  path: '/api/public/chapters',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicQuickCaseProgressRoute =
   ApiPublicQuickCaseProgressRouteImport.update({
     id: '/api/public/quick-case-progress',
@@ -77,6 +91,11 @@ const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicChaptersIdRoute = ApiPublicChaptersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicChaptersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -87,9 +106,12 @@ export interface FileRoutesByFullPath {
   '/painscreek-evidence': typeof PainscreekEvidenceRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/case-files': typeof ApiPublicCaseFilesRoute
+  '/api/public/chapter-progress': typeof ApiPublicChapterProgressRoute
+  '/api/public/chapters': typeof ApiPublicChaptersRouteWithChildren
   '/api/public/quick-case-progress': typeof ApiPublicQuickCaseProgressRoute
   '/api/public/quick-cases': typeof ApiPublicQuickCasesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/chapters/$id': typeof ApiPublicChaptersIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -100,9 +122,12 @@ export interface FileRoutesByTo {
   '/painscreek-evidence': typeof PainscreekEvidenceRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/case-files': typeof ApiPublicCaseFilesRoute
+  '/api/public/chapter-progress': typeof ApiPublicChapterProgressRoute
+  '/api/public/chapters': typeof ApiPublicChaptersRouteWithChildren
   '/api/public/quick-case-progress': typeof ApiPublicQuickCaseProgressRoute
   '/api/public/quick-cases': typeof ApiPublicQuickCasesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/chapters/$id': typeof ApiPublicChaptersIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -114,9 +139,12 @@ export interface FileRoutesById {
   '/painscreek-evidence': typeof PainscreekEvidenceRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/case-files': typeof ApiPublicCaseFilesRoute
+  '/api/public/chapter-progress': typeof ApiPublicChapterProgressRoute
+  '/api/public/chapters': typeof ApiPublicChaptersRouteWithChildren
   '/api/public/quick-case-progress': typeof ApiPublicQuickCaseProgressRoute
   '/api/public/quick-cases': typeof ApiPublicQuickCasesRoute
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/chapters/$id': typeof ApiPublicChaptersIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -129,9 +157,12 @@ export interface FileRouteTypes {
     | '/painscreek-evidence'
     | '/api/public/account'
     | '/api/public/case-files'
+    | '/api/public/chapter-progress'
+    | '/api/public/chapters'
     | '/api/public/quick-case-progress'
     | '/api/public/quick-cases'
     | '/api/public/version'
+    | '/api/public/chapters/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -142,9 +173,12 @@ export interface FileRouteTypes {
     | '/painscreek-evidence'
     | '/api/public/account'
     | '/api/public/case-files'
+    | '/api/public/chapter-progress'
+    | '/api/public/chapters'
     | '/api/public/quick-case-progress'
     | '/api/public/quick-cases'
     | '/api/public/version'
+    | '/api/public/chapters/$id'
   id:
     | '__root__'
     | '/'
@@ -155,9 +189,12 @@ export interface FileRouteTypes {
     | '/painscreek-evidence'
     | '/api/public/account'
     | '/api/public/case-files'
+    | '/api/public/chapter-progress'
+    | '/api/public/chapters'
     | '/api/public/quick-case-progress'
     | '/api/public/quick-cases'
     | '/api/public/version'
+    | '/api/public/chapters/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -169,6 +206,8 @@ export interface RootRouteChildren {
   PainscreekEvidenceRoute: typeof PainscreekEvidenceRoute
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicCaseFilesRoute: typeof ApiPublicCaseFilesRoute
+  ApiPublicChapterProgressRoute: typeof ApiPublicChapterProgressRoute
+  ApiPublicChaptersRoute: typeof ApiPublicChaptersRouteWithChildren
   ApiPublicQuickCaseProgressRoute: typeof ApiPublicQuickCaseProgressRoute
   ApiPublicQuickCasesRoute: typeof ApiPublicQuickCasesRoute
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
@@ -232,6 +271,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCaseFilesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/chapter-progress': {
+      id: '/api/public/chapter-progress'
+      path: '/api/public/chapter-progress'
+      fullPath: '/api/public/chapter-progress'
+      preLoaderRoute: typeof ApiPublicChapterProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/chapters': {
+      id: '/api/public/chapters'
+      path: '/api/public/chapters'
+      fullPath: '/api/public/chapters'
+      preLoaderRoute: typeof ApiPublicChaptersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/quick-case-progress': {
       id: '/api/public/quick-case-progress'
       path: '/api/public/quick-case-progress'
@@ -253,8 +306,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/chapters/$id': {
+      id: '/api/public/chapters/$id'
+      path: '/$id'
+      fullPath: '/api/public/chapters/$id'
+      preLoaderRoute: typeof ApiPublicChaptersIdRouteImport
+      parentRoute: typeof ApiPublicChaptersRoute
+    }
   }
 }
+
+interface ApiPublicChaptersRouteChildren {
+  ApiPublicChaptersIdRoute: typeof ApiPublicChaptersIdRoute
+}
+
+const ApiPublicChaptersRouteChildren: ApiPublicChaptersRouteChildren = {
+  ApiPublicChaptersIdRoute: ApiPublicChaptersIdRoute,
+}
+
+const ApiPublicChaptersRouteWithChildren =
+  ApiPublicChaptersRoute._addFileChildren(ApiPublicChaptersRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -265,6 +336,8 @@ const rootRouteChildren: RootRouteChildren = {
   PainscreekEvidenceRoute: PainscreekEvidenceRoute,
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicCaseFilesRoute: ApiPublicCaseFilesRoute,
+  ApiPublicChapterProgressRoute: ApiPublicChapterProgressRoute,
+  ApiPublicChaptersRoute: ApiPublicChaptersRouteWithChildren,
   ApiPublicQuickCaseProgressRoute: ApiPublicQuickCaseProgressRoute,
   ApiPublicQuickCasesRoute: ApiPublicQuickCasesRoute,
   ApiPublicVersionRoute: ApiPublicVersionRoute,

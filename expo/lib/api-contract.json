@@ -24,6 +24,336 @@
       }
     },
     {
+      "name": "getChapter",
+      "method": "GET",
+      "path": "/api/public/chapters/$id",
+      "file": "src/routes/api/public/chapters.$id.ts",
+      "public": true,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "index": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "subtitle": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "description": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "read",
+                          "ask"
+                        ]
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "story",
+                          "document",
+                          "testimony",
+                          "dialogue",
+                          "choice",
+                          "multi",
+                          "text",
+                          "order"
+                        ]
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "body": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "note": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "imageUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "imageCaption": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "audioUrl": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "lines": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "speaker": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "speaker",
+                            "text"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "choices": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            },
+                            "lines": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "speaker": {
+                                    "type": "string"
+                                  },
+                                  "text": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "speaker",
+                                  "text"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "audioUrl": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "label",
+                            "lines",
+                            "audioUrl"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "hint": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            },
+                            "feedback": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "label",
+                            "feedback"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "answers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "open": {
+                        "type": "boolean"
+                      },
+                      "success": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "requires": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type",
+                      "kind",
+                      "title",
+                      "body",
+                      "source",
+                      "note",
+                      "imageUrl",
+                      "imageCaption",
+                      "audioUrl",
+                      "lines",
+                      "choices",
+                      "hint",
+                      "options",
+                      "answers",
+                      "open",
+                      "success",
+                      "requires"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "subtitle",
+                "description",
+                "steps"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "index",
+          "title",
+          "detail",
+          "stages"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listCaseFiles",
       "method": "GET",
       "path": "/api/public/case-files",
@@ -68,6 +398,65 @@
         "required": [
           "siteUrl",
           "files"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listChapters",
+      "method": "GET",
+      "path": "/api/public/chapters",
+      "file": "src/routes/api/public/chapters.ts",
+      "public": true,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "chapters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "stepIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "questionIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "index",
+                "title",
+                "detail",
+                "stepIds",
+                "questionIds"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "chapters"
         ],
         "additionalProperties": false
       }
@@ -195,6 +584,128 @@
       }
     },
     {
+      "name": "syncChapterProgress",
+      "method": "POST",
+      "path": "/api/public/chapter-progress",
+      "file": "src/routes/api/public/chapter-progress.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "chapters": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "done": {
+                  "maxItems": 600,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 160
+                  }
+                },
+                "picks": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "option": {
+                        "type": "string",
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "option"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "done",
+                "picks"
+              ]
+            }
+          }
+        },
+        "required": [
+          "chapters"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "chapters": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "done": {
+                  "maxItems": 600,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 160
+                  }
+                },
+                "picks": {
+                  "maxItems": 100,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "string",
+                        "maxLength": 160
+                      },
+                      "option": {
+                        "type": "string",
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "step",
+                      "option"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "done",
+                "picks"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "chapters"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "syncQuickCaseProgress",
       "method": "POST",
       "path": "/api/public/quick-case-progress",
@@ -237,16 +748,78 @@
   ],
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/assets/o-trio.png.asset.json": "sha256:1bb4864918085e141b14529ccbf02faa0990307b7017bc496bde9979f62a9449",
+    "src/components/ui/button.tsx": "sha256:e39813b666ba434660ec088356a0349246b6803a4e99961295d0c82bab1ab862",
+    "src/game/CaseHeroImage.tsx": "sha256:d3e6bc0411cf79f06e8ec641a4e056dede69e22fa269f3946a5d5ca864bf7099",
+    "src/game/CircuitPanelMinigame.tsx": "sha256:18221d990b2bdb95d831bef2801689c1850116247d6a3eef60812003d0484df6",
+    "src/game/DexterCase.tsx": "sha256:23e372f3d176e78bb97654ac627ea07de5da7caa0ab4012b3793b894163a7559",
+    "src/game/HarryCodePanel.tsx": "sha256:34c537b4f76c4f1d4ca58791822b6ecfa73dfe61be51a8c573ee7a3a4efd0f76",
+    "src/game/MentalistCase.tsx": "sha256:18f2c7c4b4e550622e628880dbd4e0b55b2c5444d5167ea3767cc426db06614e",
+    "src/game/MonroeCase.tsx": "sha256:db7658a45f0655543ea70eeea62ffd5ede16c0e098fb4bbb1e3d9441c9cb7c15",
+    "src/game/PainscreekEvidenceChainMinigame.tsx": "sha256:ce905700f2e191d0d64abbf8f6622613576cef3270b17ff64cd06e952f4866d6",
+    "src/game/PainscreekImpossibleWindowMinigame.tsx": "sha256:bdfae61817a65c6b85846ac344b35c81618c025cbdd4fccfc475a01314081380",
+    "src/game/PainscreekMineSettlementMinigame.tsx": "sha256:750531963acf60f274b4f2234122dd235957bbb6de01860493cf9694982b63a1",
+    "src/game/PainscreekMurdleGrid.tsx": "sha256:d263ea1e2e2a77a5f9075cc4a4810b55797d4743dbae9e5ebf58fcee19c7b3dc",
+    "src/game/PainscreekSheriffTransferMinigame.tsx": "sha256:01494bcceb69a29676c0c84b9905948b461f3531f16654e5b430508ac004addd",
+    "src/game/StoryDialogue.tsx": "sha256:72169ffe8aaf5c9bde4e0498300dd19e88e129a220bbd196a8c6c9efbc7cde51",
+    "src/game/VivianDeductionDesk.tsx": "sha256:0ded8608d35080e681cad3af109549c606791e2ae5d41e8a38d93b31941fe0d9",
+    "src/game/VivianFinalReveal.tsx": "sha256:4c78a0811748d97cd149d53842ddb7ab1e8cd650b989201e6f8fe8f541b69e98",
+    "src/game/VivianInvestigationGame.tsx": "sha256:2b0ecf10af86830c1f8fe7f5a44238349f371c13f86083a2d8c8139d4248e4ba",
+    "src/game/VivianLogicGrid.tsx": "sha256:58fe793222434d5d7a4c8ef02b92a09e76c643d8087fcedb144d97f1c260bc10",
+    "src/game/VivianMurdleCipherDecoder.tsx": "sha256:378e3c10dc511e184d4aeac9161c6548996e1e137445fa6f693bed81d71846d8",
+    "src/game/VivianMurdleDeduction.tsx": "sha256:b93678ea1edc422f8f757406aad2f341bbff29dccb75904171b8a5d9cb098d01",
+    "src/game/VivianMurdleWitnessRoute.tsx": "sha256:9f86a08c1ae3ffa6f13689236337e2dbb2140dd6c1abf66d3d1247416546b8cc",
+    "src/game/VivianQuickCaseRunner.tsx": "sha256:85f35dec51963502b2c4bd7dfb2cbfd1146e621db2b17232d00196d8002b7462",
+    "src/game/VivianQuickCaseStats.tsx": "sha256:f36604cd77f8e6d816ce83eda4f8ad5ec069addec1fdf6f40c401bb85cd2eed2",
+    "src/game/VivianQuickChallenges.tsx": "sha256:42af44abbc6152717b30247fcb63f816b610fa37c6ee257893803433e928fe50",
+    "src/game/WinchesterCase.tsx": "sha256:48105de6fda64e9002dcdf5cc28f2f14fe7309def2042d941f9a485e939c73fb",
+    "src/game/achievements.ts": "sha256:26a025943548ad13fd6a54e0d6f71b43905be1f00222711ccd8cec200be7a803",
+    "src/game/blackPineCase.ts": "sha256:84f53c1c42b5ab0b65d5b75996b1479f4ecc83776f69fedbde5322eb14c1bc01",
+    "src/game/blackPineDlcCase.ts": "sha256:838fa94aa687de5c9dc577700a10c0c19944d64afc3053b99c4563acab486d41",
+    "src/game/caseTimer.ts": "sha256:bfca1f620bd968038975d4f2953219bc24dacc55bea616f8420ebc92be152451",
+    "src/game/data.ts": "sha256:08d97454283cbb4a0862c9d4702e6ae575576e5ee0cc32350195b7a646a578f5",
+    "src/game/interrogationRanking.ts": "sha256:cb7abfb8910985305c7d9c86bac175824279f8d98e760d5042a3114e266a9fef",
+    "src/game/minigameProgress.ts": "sha256:042401fc40fc8c81c0ce24ae99c8ecb91e884e0de8c982a6f44426435406dbd2",
+    "src/game/mobile/blackpine.ts": "sha256:ae13388b910c854837beb9fa90da309c2d4c4a13384c0dcae5d92c64cf40ccdf",
+    "src/game/mobile/greybridge.ts": "sha256:ae7f3b052565c781bdc137df052dc608fdc142bf663224cd805bad3fe552053c",
+    "src/game/mobile/index.ts": "sha256:5fcf449ebc73ed327cd9ee249adcf30323c9a01f6a926bd96c71fa5495e45357",
+    "src/game/mobile/mentalist.ts": "sha256:f94e3bcd06c3045d5b19a522fd58509e663469b41ba0903520501cecb2af11e1",
+    "src/game/mobile/monroe.ts": "sha256:7c591cca915dcc17e9059e6946ca93c5c5e725f250f626cfbd61b1ef4220edab",
+    "src/game/mobile/ortega.ts": "sha256:05a5d384591ecfda1dd735f0e228c18bfabc78fcc729658b181b4953444de7c7",
+    "src/game/mobile/sparrowThreshold.ts": "sha256:e2f55df29c32b9d3f9fa5865bd83e63cc71ba686e1cde7b18af723b2dc686176",
+    "src/game/mobile/staged.ts": "sha256:e6726a574656faeb9576d026110efe7f0f7d44239e01760f1b1f7bb3f58a23ff",
+    "src/game/mobile/types.ts": "sha256:f1448ac5c8a331fc0269edd1e188a36d853f1c0c8280656ebecf87d5f14ff638",
+    "src/game/mobile/vivian.ts": "sha256:cd405ef5dea1fa2155372f69e1b5fcafe2b08367cf1663ca0b07e7d2916056ff",
+    "src/game/mobile/winchester.ts": "sha256:7643a56a6e8b5470a4b6cba0677b2a5f51af6b2dba2f8345591dc189f39623c3",
+    "src/game/monroeDialogues.ts": "sha256:7782459c7dba7ec657d6fdeb2d989af76283ff458da751e947f871d127bb99f2",
+    "src/game/ortegaDialogues.ts": "sha256:7e49138ff4fa43b6e28168ac95ab8bb5349607463556bc060912b128f009da85",
+    "src/game/painscreekDialogues.ts": "sha256:9a9d672b713db7c73ab6129a6ae0fb3c46eeb1b5bbaa84ae89a8ceac19a7cf11",
+    "src/game/painscreekEvidence.ts": "sha256:4b0b9a6a68cc5695f5bc36cf28f1d72a8ae2f9d850fee073c909ccfbe28cb29d",
+    "src/game/playerRanking.ts": "sha256:3fc17b499c836a674c87cf52e5f1ee6006e15b2204211742c95f82bb21699268",
+    "src/game/redJohnDialogues.ts": "sha256:a1cf20694aa8deab830da9a8b7eb150c447a74e41e282a070850eb5a2e238712",
+    "src/game/sparrowHollowCase.ts": "sha256:26c6114c823a8e08dcaa88d9c68bc700c681ff39c178eff5efed4252f5bea3fb",
+    "src/game/thresholdCase.ts": "sha256:5ef47b335328b64fdcbbeffac9c6d86b6c2d8c3b52bbef76fdb0bba61b2b9e9b",
+    "src/game/trilogyProgress.ts": "sha256:d89ba453e7c39f7ad375bfb7093b99e4335229fe115cad860fe56bea18356eb9",
+    "src/game/vivianDeductions.ts": "sha256:382752f6bd966e2080b8490cfab334972c1add1957b17ddaf5848d19f33c3f98",
+    "src/game/vivianFinalCase.ts": "sha256:0c7fd430c0fb9b7e6a322439d40db6ee48eff1c863151c52991a0b21c7b3b694",
+    "src/game/vivianInvestigationRules.ts": "sha256:e3a4b450602368462dde949fa9f648a131daa63c2b526bebe5a91912040286d4",
+    "src/game/vivianLogicGrid.ts": "sha256:f201a617a3e464cbf80248869d30852284705ced9c02b669d1d2af655b155ed3",
     "src/game/vivianQuickCaseProgress.ts": "sha256:5dd6d881ae177f1abf9914548868897ef57e9c82e550e7c3c6f8760b13441eb4",
     "src/game/vivianQuickCases.ts": "sha256:35d717ffe5dab0848c664f274a217517cf3a4498a65736e28fe9e86e25c5f209",
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/chapters.ts": "sha256:69ea5f14d3e4e0170a6ca7ef4d21fc2e3728ca67bc798942911bd83ed32702c0",
     "src/lib/api-schemas/quick-cases.ts": "sha256:f8a753238be1b07c330d902780a2ae8727364801b3bbf29914fcd5d5db201707",
+    "src/lib/chapters.server.ts": "sha256:425b78359ffe2b0071ab259c8365f4f2b2548226ac0f817b3002dca0e99525a0",
     "src/lib/quick-case-progress.server.ts": "sha256:3adf5d6e01d1e7e0d28040049261314225dbd66b4efa3298c5e32f517d83c247",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/utils.ts": "sha256:d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27",
     "src/routes/api/public/account.ts": "sha256:13e219e78d2c6f790a0afdae9f4fa48091f16bea6bedbd250ec713e981989783",
     "src/routes/api/public/case-files.ts": "sha256:4e31e2a02ac727067db9af22e3a876d8de6ce4d6056dfaab934a706e4862c883",
+    "src/routes/api/public/chapter-progress.ts": "sha256:88d3c9720258d8801ff0efb8049d1f92f38b94fc6103447ae5bd933765255d5c",
+    "src/routes/api/public/chapters.$id.ts": "sha256:52407ace5d066c65de5333715a3274638c1255e7bd1d1fc4294440a652624319",
+    "src/routes/api/public/chapters.ts": "sha256:8e9c821fb93f642b17912212ccbf3d397d3c05069d050208ab24d161fa9efe7a",
     "src/routes/api/public/quick-case-progress.ts": "sha256:775e680d2c2cfa67c3dccbbfd2f87592b079701826c555f23e0ae6026fae46ff",
     "src/routes/api/public/quick-cases.ts": "sha256:a0ecb1fb1164134f613e289b064874469763d428ce5c46a1ed2d7235faab4249",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"

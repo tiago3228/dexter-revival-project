@@ -2,8 +2,8 @@ import { CIPHER_TEXT, DOAKES_WINDOWS, DOCS, LOCATION_NAMES, type DocId } from ".
 import { ORTEGA_DIALOGUE } from "../ortegaDialogues";
 import { ask, askText, dialogue, read, type MobileChapter, type MobileStep } from "./types";
 
-const doc = (id: DocId, requires: string[] = [], body?: string): MobileStep =>
-  read("document", id, DOCS[id].title, body ?? DOCS[id].body, { requires });
+const doc = (id: DocId, requires: string[] = [], body?: string, stepId: string = id): MobileStep =>
+  read("document", stepId, DOCS[id].title, body ?? DOCS[id].body, { requires });
 
 // Questions, options and outcomes follow the fourteen puzzles of the website's chapter (Game.tsx).
 const PUZZLES = [
@@ -299,7 +299,7 @@ export const ORTEGA_CHAPTER: MobileChapter = {
               'Chave 7: o dia do primeiro crime. "ARMAZÉM NOVE DAS DOCAS DE DODGE ISLAND." É onde ele guarda o que sobra.',
           },
         ),
-        doc("rede", ["contradicao", "cifra"]),
+        doc("rede", ["contradicao", "cifra"], undefined, "mapa-rede"),
         ask(
           "rede",
           "Nomes, endereços e horários",
@@ -311,13 +311,13 @@ export const ORTEGA_CHAPTER: MobileChapter = {
           ],
           ["ruiz"],
           {
-            requires: ["rede"],
+            requires: ["mapa-rede"],
             hint: "Siga uma única pessoa pelos três eixos: nome, endereço e horário.",
             success:
               "O caminho de Ruiz cruza o apartamento 4B, o horário adulterado e o armazém 9. A história não termina no relatório: alguém guardou algo nas docas.",
           },
         ),
-        doc("reacao", ["rede"]),
+        doc("reacao", ["rede"], undefined, "bilhete-reacao"),
         ask(
           "reacao",
           "O culpado reagiu",
@@ -340,7 +340,7 @@ export const ORTEGA_CHAPTER: MobileChapter = {
           ],
           ["preservar"],
           {
-            requires: ["reacao"],
+            requires: ["bilhete-reacao"],
             success:
               "A reação confirma que o caso chegou a alguém com acesso e medo de ser descoberto. Você não troca uma cadeia de provas por uma mensagem anônima.",
           },
