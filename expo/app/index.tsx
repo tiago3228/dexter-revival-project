@@ -7,29 +7,40 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Slide } from "@/components/Slide";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
-import { loadArchive, useArchive, type QuickCase } from "@/lib/archive";
+import { listCaseFiles } from "@/lib/api.gen";
+import { loadChapters, useChapters } from "@/lib/chapters";
+import { countDone, type ChapterSummary } from "@/lib/play";
 import { useProgress } from "@/lib/progress";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
-
-const number = (index: number) => String(index + 1).padStart(2, "0");
 
 export default function ArchiveScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const colors = useThemeColors();
-  const { status, cases, files, siteUrl } = useArchive();
-  const { completed, sync } = useProgress();
+  const { status, summaries } = useChapters();
+  const { chapters, last, sync } = useProgress();
 
-  const nextIndex = cases.findIndex((item) => !completed.includes(item.id));
-  const next = nextIndex >= 0 ? cases[nextIndex] : undefined;
-  const doneCount = cases.filter((item) => completed.includes(item.id)).length;
-  const open = (id: string) => router.push({ pathname: "/desafio/[id]", params: { id } });
+  const doneOf = (item: ChapterSummary) => countDone(item.stepIds, new Set(chapters[item.id]?.done ?? []));
+  const finished = (item: ChapterSummary) => doneOf(item) >= item.stepIds.length;
+  const current =
+    summaries.find((item) => item.id === last && !finished(item)) ?? summaries.find((item) => !finished(item));
+  const started = current ? doneOf(current) > 0 : false;
+  const open = (id: string) => router.push({ pathname: "/capitulo/[id]", params: { id } });
+
+  const openSite = async () => {
+    try {
+      const { siteUrl } = await listCaseFiles();
+      await WebBrowser.openBrowserAsync(siteUrl);
+    } catch {
+      // The site link needs a connection; the app itself keeps working.
+    }
+  };
 
   const header = (
     <View>
       <View className="flex-row items-center justify-between pl-margin pr-stack">
-        <Text className="text-sm uppercase tracking-[2px] text-muted-foreground">Arquivo de Painscreek</Text>
+        <Text className="text-sm uppercase tracking-[2px] text-muted-foreground">Dexter · The Game</Text>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Conta do investigador"
@@ -41,44 +52,43 @@ export default function ArchiveScreen() {
       </View>
 
       <View className="px-margin pt-group">
-        {status === "loading" && cases.length === 0 ? (
+        {status === "loading" && summaries.length === 0 ? (
           <View className="gap-item">
             <View className="h-[14px] w-[140px] rounded-[4px] bg-muted" />
             <View className="h-[34px] rounded-[6px] bg-muted" />
-            <View className="h-[34px] w-[220px] rounded-[6px] bg-muted" />
             <View className="h-[52px] rounded-control bg-muted" />
           </View>
-        ) : next ? (
+        ) : current ? (
           <View>
-            <Text className="text-sm text-primary">Próximo registro · Nº {number(nextIndex)}</Text>
-            <Text className="mt-stack font-display text-[28px] leading-[36px] text-foreground">{next.title}</Text>
-            <Text className="mt-item text-base leading-[22px] text-muted-foreground">{next.summary}</Text>
-            <Button className="mt-margin min-h-[52px]" onPress={() => open(next.id)}>
-              Abrir desafio
+            <Text className="text-sm text-primary">{current.index}</Text>
+            <Text className="mt-stack font-display text-[28px] leading-[36px] text-foreground">{current.title}</Text>
+            <Text className="mt-item text-base leading-[22px] text-muted-foreground">{current.detail}</Text>
+            <Button className="mt-margin min-h-[52px]" onPress={() => open(current.id)}>
+              {started ? "Continuar a investigação" : "Começar pela história"}
             </Button>
           </View>
-        ) : cases.length > 0 ? (
+        ) : summaries.length > 0 ? (
           <View>
-            <Text className="text-sm text-primary">Caixa completa</Text>
+            <Text className="text-sm text-primary">Arquivo completo</Text>
             <Text className="mt-stack font-display text-[28px] leading-[36px] text-foreground">
-              Todas as lâminas arquivadas
+              Todos os capítulos encerrados
             </Text>
             <Text className="mt-item text-base leading-[22px] text-muted-foreground">
-              Você pode reabrir qualquer desafio abaixo ou seguir com os capítulos completos.
+              Você pode reabrir qualquer capítulo abaixo e reler os arquivos.
             </Text>
           </View>
         ) : (
           <View>
             <Text className="font-display text-[24px] leading-[32px] text-foreground">
-              {status === "unavailable" ? "Arquivo indisponível nesta prévia" : "Não foi possível abrir o arquivo"}
+              {status === "unavailable" ? "Arquivo indisponível agora" : "Não foi possível abrir o arquivo"}
             </Text>
             <Text className="mt-item text-base leading-[22px] text-muted-foreground">
               {status === "unavailable"
-                ? "Os desafios aparecem aqui quando o aplicativo está ligado ao jogo."
+                ? "Os capítulos aparecem aqui quando o aplicativo está ligado ao jogo."
                 : "Confira a conexão e tente de novo."}
             </Text>
             {status === "error" ? (
-              <Button className="mt-margin" onPress={() => void loadArchive()}>
+              <Button className="mt-margin" onPress={() => void loadChapters()}>
                 Tentar de novo
               </Button>
             ) : undefined}
@@ -86,72 +96,40 @@ export default function ArchiveScreen() {
         )}
       </View>
 
-      {cases.length > 0 ? (
-        <View className="px-margin pt-pause">
-          <View className="flex-row flex-wrap items-end gap-stack">
-            {cases.map((item) => (
-              <Slide key={item.id} done={completed.includes(item.id)} />
-            ))}
-          </View>
-          <Text className="mt-item text-sm text-muted-foreground">
-            {doneCount} de {cases.length} lâminas na caixa
-          </Text>
-          <Text className="mt-group font-display text-[20px] leading-[26px] text-foreground">Desafios</Text>
-        </View>
+      {summaries.length > 0 ? (
+        <Text className="px-margin pb-item pt-pause font-display text-[20px] leading-[26px] text-foreground">
+          Capítulos
+        </Text>
       ) : undefined}
     </View>
   );
 
   const footer =
-    files.length > 0 ? (
-      <View className="pt-pause">
-        <View className="px-margin">
-          <Text className="font-display text-[20px] leading-[26px] text-foreground">Capítulos completos</Text>
-          <Text className="mt-stack text-sm leading-[20px] text-muted-foreground">
-            Abrem no site do jogo, com todos os diálogos e áudios.
-          </Text>
-        </View>
-        <View className="mt-item">
-          {files.map((file, index) => (
-            <View key={file.id}>
-              {index > 0 ? <View className="ml-margin h-hairline bg-border" /> : undefined}
-              <Pressable
-                accessibilityRole="link"
-                accessibilityLabel={`${file.title}, abre no site`}
-                className="min-h-[64px] flex-row items-center gap-item px-margin py-item active:bg-secondary"
-                onPress={() => {
-                  if (siteUrl) void WebBrowser.openBrowserAsync(siteUrl);
-                }}
-              >
-                <View className="flex-1">
-                  <Text className="text-sm text-muted-foreground">{file.index}</Text>
-                  <Text className="mt-inline text-base text-foreground">{file.title}</Text>
-                </View>
-                <SymbolView {...symbolProps("safari")} size={20} tintColor={colors.mutedForeground} />
-              </Pressable>
-            </View>
-          ))}
-        </View>
-        <Text className="px-margin pt-group text-sm leading-[20px] text-muted-foreground">
+    summaries.length > 0 ? (
+      <View className="px-margin pt-group">
+        <Text className="text-sm leading-[20px] text-muted-foreground">
           {sync === "synced"
             ? "Progresso guardado na sua conta."
             : sync === "syncing"
               ? "Guardando o progresso na sua conta."
               : sync === "failed"
                 ? "Sem conexão com a conta agora. O progresso continua salvo neste celular."
-                : "Progresso salvo neste celular. Entre na conta para continuar também no site."}
+                : "Progresso salvo neste celular. Entre na conta para guardá-lo."}
         </Text>
+        <Button variant="ghost" className="mt-item self-start px-0" onPress={() => void openSite()}>
+          Abrir a versão do site
+        </Button>
       </View>
     ) : undefined;
 
   return (
-    <FlatList<QuickCase>
+    <FlatList<ChapterSummary>
       className="flex-1 bg-background"
-      data={cases}
+      data={summaries}
       keyExtractor={(item) => item.id}
       ListHeaderComponent={header}
       ListFooterComponent={footer}
-      ItemSeparatorComponent={() => <View className="ml-[60px] h-hairline bg-border" />}
+      ItemSeparatorComponent={() => <View className="ml-margin h-hairline bg-border" />}
       contentContainerStyle={{
         paddingTop: insets.top + 8,
         paddingBottom: insets.bottom + 32,
@@ -159,23 +137,24 @@ export default function ArchiveScreen() {
         maxWidth: 640,
         alignSelf: "center",
       }}
-      renderItem={({ item, index }) => {
-        const done = completed.includes(item.id);
+      renderItem={({ item }) => {
+        const done = doneOf(item);
+        const total = item.stepIds.length;
         return (
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Desafio ${index + 1}: ${item.title}. ${done ? "Arquivado" : "Em aberto"}`}
+            accessibilityLabel={`${item.index}: ${item.title}. ${done} de ${total} passos`}
             className="min-h-[72px] flex-row items-center gap-item px-margin py-item active:bg-secondary"
             onPress={() => open(item.id)}
           >
-            <Text className="w-[28px] font-display text-base text-muted-foreground">{number(index)}</Text>
             <View className="flex-1">
-              <Text className="text-base leading-[22px] text-foreground">{item.title}</Text>
-              <Text className="mt-inline text-sm leading-[20px] text-muted-foreground" numberOfLines={2}>
-                {item.summary}
+              <Text className="text-sm text-muted-foreground">{item.index}</Text>
+              <Text className="mt-inline text-base leading-[22px] text-foreground">{item.title}</Text>
+              <Text className="mt-inline text-sm text-muted-foreground">
+                {done === 0 ? "Não iniciado" : done >= total ? "Encerrado" : `${done} de ${total} passos`}
               </Text>
             </View>
-            <Slide done={done} />
+            <Slide done={done >= total} />
           </Pressable>
         );
       }}
